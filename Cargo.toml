@@ -1,0 +1,23 @@
+[package]
+name = "bme68x-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Python bindings for the Bosch BME680/BME688 Rust driver"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "bme68x_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bme68x = "0.2"
+linux-embedded-hal = { version = "0.5", default-features = false, features = [
+  "i2c",
+] }
+pyo3 = { version = "0.30", features = ["abi3-py310"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
